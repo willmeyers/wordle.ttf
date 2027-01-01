@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>wordle.ttf</title>
+  <style>
+    @font-face {
+      font-family: "WordleSerif";
+      src: url("wordle.ttf");
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    [contenteditable] {
+      flex: 1;
+      font-family: "WordleSerif";
+      font-size: 48px;
+      line-height: 1.5;
+      outline: none;
+      overflow-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+  <h1>wordle.ttf</h1>
+  <div contenteditable="true" autofocus spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></div>
+  <script>
+    const el = document.querySelector("[contenteditable]");
+    el.textContent = String.fromCodePoint(0xE000 + Math.floor(Math.random() * 2315));
+    el.focus();
+    getSelection().collapse(el.firstChild, 1);
+  </script>
+</body>
+</html>
